@@ -1,0 +1,252 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #ECF0F1;
+    color: #2C3E50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+nav {
+    width: 100%;
+    background-color: #2C3E50;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.categories-menu button {
+    background-color: transparent;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.categories-menu button.active,
+.categories-menu button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.carousel img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.carousel-content {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background-color: rgba(44, 62, 80, 0.8);
+    padding: 15px 20px;
+    border-radius: 6px;
+}
+
+.carousel-content h2 {
+    margin-bottom: 10px;
+    color: white;
+    font-size: 1.5rem;
+}
+
+#bookNowBtn {
+    background-color: #E67E22;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#bookNowBtn:hover {
+    background-color: #cf7119;
+}
+
+.search-section {
+    margin: 20px 0;
+    width: 90%;
+    max-width: 600px;
+}
+
+.search-section input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 2px solid #3498DB;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.search-section input:focus {
+    outline: none;
+    border-color: #2C3E50;
+}
+
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    width: 90%;
+    max-width: 1200px;
+    margin-bottom: 40px;
+}
+
+.book-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+.book-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.book-card .content {
+    padding: 10px;
+}
+
+.book-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.book-card p {
+    font-size: 0.9rem;
+    color: #7F8C8D;
+}
+
+.book-card button {
+    background-color: #3498DB;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.book-card button:hover {
+    background-color: #2980b9;
+}
+
+.message-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #3498DB;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.message-box.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+    .book-list {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .carousel img {
+        height: 200px;
+    }
+
+    #bookNowBtn {
+        padding: 8px 14px;
+    }
+}
+
+.history-section {
+    width: 90%;
+    max-width: 800px;
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin: 30px 0;
+}
+
+.history-section h2 {
+    margin-bottom: 20px;
+    color: #2C3E50;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.history-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.history-section ul li {
+    background-color: #ECF0F1;
+    margin-bottom: 12px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: #2C3E50;
+    transition: background-color 0.3s;
+}
+
+.history-section ul li:hover {
+    background-color: #D0D3D4;
+}
+
+.categories-menu a {
+    background-color: transparent;
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.categories-menu a.active,
+.categories-menu a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
